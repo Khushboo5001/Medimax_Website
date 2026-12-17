@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+
+/* Product word slides down from the top */
+@keyframes productSlideDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Underline draws from left to right */
+@keyframes productUnderline {
+  0% {
+    width: 0;
+  }
+
+  100% {
+    width: 100%;
+  }
+}
+
+.product-word-animation {
+  display: inline-block;
+  animation: productSlideDown 0.65s ease-out both;
+}
+
+.product-underline-animation {
+  animation: productUnderline 0.65s ease-out both;
+}
