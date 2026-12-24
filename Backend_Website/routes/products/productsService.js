@@ -1,10 +1,7 @@
 const db = require("../../config/db");
 
 const getAllProducts = async () => {
-    const [rows] = await db.execute(
-        process.env.GET_ALL_PRODUCTS_QUERY
-    );
-
+    const [rows] = await db.execute("SELECT * FROM products");
     return rows;
 };
 
