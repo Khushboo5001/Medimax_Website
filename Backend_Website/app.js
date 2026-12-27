@@ -11,7 +11,7 @@ const app = express();
 
 // CORS
 app.use(cors({
-  origin: ["http://localhost:5173", "https://medimaxwebsitenew.vercel.app"]
+  origin: ["http://localhost:5173", "https://medimaxwebsitenew.vercel.app", "https://medimaxpharmaceuticals.com"]
 
 }));
 
