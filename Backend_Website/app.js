@@ -10,19 +10,19 @@ const productsRoutes = require('./routes/products/productsRoutes');
 const app = express();
 
 // CORS
-// app.use(cors({
-//   origin: ["http://localhost:5173", "https://medimaxwebsitenew.vercel.app", "https://medimaxpharmaceuticals.com"]
+app.use(cors({
+  origin: ["http://localhost:5173", "https://medimaxwebsitenew.vercel.app", "https://medimaxpharmaceuticals.com"]
 
-// }));
+}));
 
-const allowedOrigins = [
-  "http://localhost:5173",
-  "https://medimaxwebsitenew.vercel.app",
-  "https://medimaxpharmaceuticals.com",
-  // "https://www.medimaxpharmaceuticals.com"
-];
+// const allowedOrigins = [
+//   "http://localhost:5173",
+//   "https://medimaxwebsitenew.vercel.app",
+//   "https://medimaxpharmaceuticals.com",
+//   // "https://www.medimaxpharmaceuticals.com"
+// ];
 
-app.use(cors({ origin: allowedOrigins }));
+// app.use(cors({ origin: allowedOrigins }));
 
 // Middlewares
 app.use(logger('dev'));
