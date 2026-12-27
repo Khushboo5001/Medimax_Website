@@ -19,7 +19,7 @@ const allowedOrigins = [
   "http://localhost:5173",
   "https://medimaxwebsitenew.vercel.app",
   "https://medimaxpharmaceuticals.com",
-  "https://www.medimaxpharmaceuticals.com"
+  // "https://www.medimaxpharmaceuticals.com"
 ];
 
 app.use(cors({ origin: allowedOrigins }));
