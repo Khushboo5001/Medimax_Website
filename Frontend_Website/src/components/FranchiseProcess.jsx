@@ -1,4 +1,5 @@
 import { ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const STEPS = [
   {
@@ -45,13 +46,13 @@ export default function FranchiseProcess() {
             </p>
           </div>
 
-          <a
-            href="#contact"
+          <Link
+            to="/contact"
             className="inline-flex w-fit items-center gap-2 rounded-full bg-brand-amber px-6 py-3 text-sm font-extrabold text-brand-dark transition hover:bg-amber-400"
           >
             Start Application
             <ArrowRight size={17} />
-          </a>
+          </Link>
         </div>
 
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">

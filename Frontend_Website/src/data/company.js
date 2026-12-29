@@ -18,7 +18,7 @@ export const NAV_LINKS = [
   { label: "Products", href: "/products" },
   { label: "Why Us", href: "/#why-us" },
   { label: "Process", href: "/#process" },
-  { label: "Contact", href: "/#contact" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export const waLink = (text) =>

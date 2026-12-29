@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -137,13 +138,13 @@ export default function Hero() {
 
 
           <div className="mt-8 flex flex-wrap gap-3.5">
-            <a
-              href="#contact"
+            <Link
+              to="/contact"
               className="inline-flex items-center gap-2 rounded-full bg-brand-red px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-red-600/25 transition hover:bg-brand-redDark"
             >
               Apply for Franchise
               <ArrowUpRight size={18} />
-            </a>
+            </Link>
 
             <a
               href="#products"

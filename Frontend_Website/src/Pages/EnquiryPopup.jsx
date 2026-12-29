@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { submitEnquiry } from "../api";
+import { COMPANY, waLink } from "../data/company";
 import toast from "react-hot-toast";
 
 const initialForm = {
@@ -72,20 +73,42 @@ const EnquiryPopup = () => {
         setLoading(true);
         setError("");
 
+        const submittedData = { ...formData };
+        const whatsappUrl = waLink(
+            `Hello ${COMPANY.name}, I have submitted a business enquiry.
+Name: ${submittedData.name}
+Phone: ${submittedData.phone}
+District/City: ${submittedData.district_city}
+Enquiry Type: ${submittedData.enquiry_type}
+Requirement: ${submittedData.requirement || "Please share catalogue and price list."}`
+        );
+
+        // Open tab synchronously within user gesture so popup blockers don't block WhatsApp
+        const waWindow = window.open("", "_blank");
+
         try {
-            const response = await submitEnquiry(formData);
+            const response = await submitEnquiry(submittedData);
 
             if (response.success) {
                 localStorage.setItem("enquirySubmitted", "true");
                 localStorage.removeItem("enquiryNextShow");
 
+                if (waWindow) {
+                    waWindow.opener = null;
+                    waWindow.location.replace(whatsappUrl);
+                } else {
+                    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+                }
+
                 toast.success("Your enquiry has been submitted successfully!");
                 setFormData(initialForm);
                 handleClose();
             } else {
+                waWindow?.close();
                 setError(response.message || "Submission failed.");
             }
         } catch (err) {
+            waWindow?.close();
             setError(
                 err.response?.data?.message ||
                 "Something went wrong. Please try again."
@@ -300,7 +323,7 @@ const EnquiryPopup = () => {
                     </button>
 
                     <p className="text-center text-xs leading-relaxed text-gray-500">
-                        Our team will contact you regarding your enquiry.
+                        Your enquiry will be saved and opened in WhatsApp to notify our team.
                     </p>
                 </form>
 

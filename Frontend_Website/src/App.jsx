@@ -4,6 +4,7 @@ import Home from "./Pages/Home";
 import Products from "./Pages/Products";
 import ProductDetails from "./Pages/ProductDetails";
 import AboutUs from "./Pages/AboutUs";
+import ContactUs from "./Pages/ContactUs";
 import EnquiryPopup from "./Pages/EnquiryPopup";
 import { Toaster } from "react-hot-toast";
 
@@ -35,6 +36,7 @@ function App() {
         <Route path="/products" element={<Products />} />
         <Route path="/products/:id" element={<ProductDetails />} />
         <Route path="/about" element={<AboutUs />} />
+        <Route path="/contact" element={<ContactUs />} />
       </Routes>
       <EnquiryPopup />
     </BrowserRouter>

@@ -254,7 +254,7 @@ export default function ProductDetails() {
               {/* Action Buttons */}
               <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <Link
-                  to="/#contact"
+                  to="/contact"
                   className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-red px-6 py-3 text-sm font-bold text-white shadow-md shadow-red-600/20 transition hover:bg-brand-redDark"
                 >
                   Get the Rate List
