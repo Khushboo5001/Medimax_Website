@@ -1,7 +1,8 @@
-const express = require("express")
-const router = express.Router()
-const enquiryController = require("./enquiryController")
+const express = require("express");
+const router = express.Router();
 
-router.post("/", enquiryController.createEnquiry)
+const enquiryController = require("./enquiryController");
 
-module.exports = router
+router.post("/", enquiryController.createEnquiry);
+
+module.exports = router;
