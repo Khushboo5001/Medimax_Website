@@ -1,0 +1,42 @@
+name: Build React Frontend
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "Frontend_Website/**"
+      - ".github/workflows/frontend-build.yml"
+
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        working-directory: ./Frontend_Website
+        run: npm ci
+
+      - name: Build Vite frontend
+        working-directory: ./Frontend_Website
+        run: npm run build
+
+      - name: Publish build branch
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: production-build
+          publish_dir: ./Frontend_Website/dist
