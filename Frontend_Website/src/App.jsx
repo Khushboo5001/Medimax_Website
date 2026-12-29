@@ -4,6 +4,8 @@ import Home from "./Pages/Home";
 import Products from "./Pages/Products";
 import ProductDetails from "./Pages/ProductDetails";
 import AboutUs from "./Pages/AboutUs";
+import EnquiryPopup from "./Pages/EnquiryPopup";
+import { Toaster } from "react-hot-toast";
 
 function ScrollManager() {
   const { pathname, hash } = useLocation();
@@ -23,15 +25,18 @@ function ScrollManager() {
 }
 
 function App() {
+
   return (
     <BrowserRouter>
       <ScrollManager />
+      <Toaster position="top-right" />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/products" element={<Products />} />
         <Route path="/products/:id" element={<ProductDetails />} />
         <Route path="/about" element={<AboutUs />} />
       </Routes>
+      <EnquiryPopup />
     </BrowserRouter>
   );
 }

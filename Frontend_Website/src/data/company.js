@@ -3,8 +3,8 @@ export const COMPANY = {
   name: "Medimax Pharmaceutical",
   tagline: "PCD Pharma Franchise",
   logo: "/images/mp-logo.jpg",
-  phone: "+91 98765 43210",
-  whatsapp: "919876543210", // country code + number, without + or spaces
+  phone: "+919988256436",
+  whatsapp: "919988256436", // country code + number, without + or spaces
   email: "info@medimaxpharma.com",
   address: "Plot No. 12, Pharma Industrial Area, City, State - 141001",
   drugLicense: "Drug License No: XXXXXXXX",

@@ -9,3 +9,10 @@ export const getAllProducts = async () => {
     const response = await axios.get(`${API_URL}/products`)
     return response.data
 }
+export const submitEnquiry = async (data) => {
+    const response = await axios.post(
+        `${API_URL}/enquire`,
+        data
+    )
+    return response.data
+}
