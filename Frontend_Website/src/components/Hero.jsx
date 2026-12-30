@@ -36,8 +36,8 @@ const HERO_SLIDES = [
 // const HIGHLIGHTS = [
 //   { value: "WHO-GMP", label: "Certified Quality" },
 //   { value: "100%", label: "Monopoly Rights" },
-//   { value: "24-48h", label: "Fast Dispatch" },
-// ];
+// //   { value: "24-48h", label: "Fast Dispatch" },
+// // ];
 
 export default function Hero() {
   const [activeSlide, setActiveSlide] = useState(0);
@@ -165,7 +165,7 @@ export default function Hero() {
             </a>
           </div>
 
-         
+
         </div>
       </div>
 
