@@ -43,11 +43,11 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 border-b border-stone-200 bg-white/95 backdrop-blur">
       {/* Top info bar for desktop */}
-      {/* <div className="hidden bg-brand-dark text-xs text-stone-300 md:block">
+      <div className="hidden bg-brand-dark text-xs text-stone-300 md:block">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-2">
           <p className="flex items-center gap-2">
             <span className="h-2 w-2 rounded-full bg-brand-amber" />
-            WHO-GMP Certified Formulations • Monopoly Rights Across India
+            Quality Medicines • Trusted Partnerships • Monopoly Rights Across India
           </p>
           <a
             href={`tel:${COMPANY.phone}`}
@@ -57,7 +57,7 @@ export default function Navbar() {
             {COMPANY.phone}
           </a>
         </div>
-      </div> */}
+      </div>
 
       {/* Main navigation bar */}
       <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3.5 lg:px-8">
@@ -105,8 +105,8 @@ export default function Navbar() {
                   to="/products"
                   onClick={closeAll}
                   className={`inline-flex items-center gap-1 text-sm font-semibold transition ${dropdownOpen
-                      ? "text-brand-red"
-                      : "text-stone-600 hover:text-brand-red"
+                    ? "text-brand-red"
+                    : "text-stone-600 hover:text-brand-red"
                     }`}
                 >
                   Products

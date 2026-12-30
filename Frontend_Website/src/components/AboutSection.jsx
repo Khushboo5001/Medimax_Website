@@ -118,7 +118,7 @@ export default function AboutSection() {
             </Reveal>
 
             <Reveal delay={270} direction="up">
-              <p className="mt-4 text-base leading-relaxed text-brand-muted">
+              <p className="mt-4 hidden md:block text-base leading-relaxed text-brand-muted">
                 We offer a{" "}
 
                 wide range of pharmaceutical products

@@ -70,9 +70,10 @@ export default function Hero() {
   };
 
   return (
+
     <section
       id="home"
-      className="relative flex min-h-[580px] items-center overflow-hidden bg-[#FFFDF9] py-16 sm:min-h-[630px] sm:py-1"
+      className="relative flex min-h-[525px] sm:min-h-[580px] items-center overflow-hidden bg-[#FFFDF9] py-16 sm:min-h-[600px] sm:py-1"
     >
       {/* Background carousel images */}
       {HERO_SLIDES.map((slide, index) => (
@@ -80,24 +81,21 @@ export default function Hero() {
           key={slide.image}
           src={slide.image}
           alt={slide.alt}
-          className={`pointer-events-none absolute inset-0 h-full w-full object-cover object-right transition-opacity duration-1000 ${index === activeSlide ? "opacity-100" : "opacity-0"
-            }`}
+          className={`pointer-events-none absolute inset-0 h-full w-full object-cover object-[87%_center] sm:object-right  duration-1000 ${index === activeSlide ? "opacity-100" : "opacity-0"}`}
         />
       ))}
 
-      {/* Soft warm-white gradient overlay so left-side text stays crisp */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#FFFDF9]/95 via-[#FFFDF9]/85 to-[#FFFDF9]/40 lg:via-[#FFFDF9]/75 lg:to-transparent" />
+      {/* Background gradient overlay */}
+      {/* <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#FFFDF9]/95 via-[#FFFDF9]/85 to-[#FFFDF9]/40 lg:via-[#FFFDF9]/75 lg:to-transparent" /> */}
 
-      <div className="relative z-10 mx-auto w-full max-w-6xl px-5 sm:px-8">
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#FFFDF9]/45 via-[#FFFDF9]/30 to-transparent" />
+
+      {/* Left-side content */}
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-5  sm:-translate-y-10 mb-5">
         <div className="max-w-xl">
-          {/* <div className="inline-flex items-center gap-2 rounded-full border border-brand-amber/50 bg-white/90 px-4 py-1.5  text-xs font-bold uppercase tracking-wider text-brand-dark shadow-sm backdrop-blur-sm">
-            <ShieldCheck size={16} className="text-brand-red" />
-            {HERO_SLIDES[activeSlide].badge}
-          </div> */}
 
-
-          <div className="">
-            <h1 className="font-display text-4xl font-bold leading-[1.12] tracking-tight text-brand-dark sm:text-5xl lg:text-[60px]">
+          <div>
+            <h1 className="font-display text-4xl font-bold leading-[1.12] tracking-tight text-brand-dark sm:text-5xl lg:text-[53px]">
 
               {/* Fixed first word */}
               <span className="block">
@@ -131,46 +129,47 @@ export default function Hero() {
 
             </h1>
 
-            <p className="mt-5 max-w-lg text-base leading-relaxed font-semibold text-brand-red   text-[#fb0102] sm:text-base">
+            <p className="mt-5 max-w-lg text-base leading-relaxed font-semibold text-[#fb0102] sm:text-base">
               Because Every Life Deserves Better Health
             </p>
           </div>
 
+          {/* Action buttons */}
+          <div className="mt-10 flex flex-wrap gap-2.5 sm:mt-7 sm:gap-3">
 
-          <div className="mt-8 flex flex-wrap gap-3.5">
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 rounded-full bg-brand-red px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-red-600/25 transition hover:bg-brand-redDark"
+              className="inline-flex items-center gap-1.5 rounded-full bg-brand-red px-5 py-2.5 text-xs font-bold text-white shadow-lg shadow-red-600/25 transition hover:bg-brand-redDark sm:px-5 sm:py-2.5 sm:text-sm"
             >
               Apply for Franchise
-              <ArrowUpRight size={18} />
+              <ArrowUpRight size={16} />
             </Link>
 
             <a
               href="#products"
-              className="inline-flex items-center gap-2 rounded-full border-2 border-brand-dark bg-white/90 px-6 py-3.5 text-sm font-bold text-brand-dark backdrop-blur-sm transition hover:bg-brand-dark hover:text-white"
+              className="inline-flex items-center gap-1.5 rounded-full border-2 border-brand-dark bg-white/90 px-4 py-2.5 text-xs font-bold text-brand-dark backdrop-blur-sm transition hover:bg-brand-dark hover:text-white sm:px-5 sm:py-2.5 sm:text-sm"
             >
               Explore Products
-              <ArrowRight size={17} />
+              <ArrowRight size={15} />
             </a>
 
             <a
               href={waLink("Hello, I want to check territory availability for a PCD Pharma Franchise.")}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-brand-whatsapp px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-green-600/20 transition hover:bg-brand-whatsappDark"
+              className="inline-flex items-center gap-1.5 rounded-full bg-brand-whatsapp px-4 py-2.5 text-xs font-bold text-white shadow-lg shadow-green-600/20 transition hover:bg-brand-whatsappDark sm:px-5 sm:py-2.5 sm:text-sm"
             >
-              <MessageCircle size={17} />
+              <MessageCircle size={15} />
               WhatsApp Us
             </a>
+
           </div>
-
-
         </div>
       </div>
 
       {/* Carousel controls */}
       <div className="absolute bottom-5 right-5 z-20 flex items-center gap-2 rounded-full border border-stone-200/80 bg-white/85 px-3 py-1.5 shadow-sm backdrop-blur-sm sm:bottom-7 sm:right-8">
+
         <button
           type="button"
           onClick={goPrev}
@@ -203,7 +202,9 @@ export default function Hero() {
         >
           <ChevronRight size={16} />
         </button>
+
       </div>
     </section>
+
   );
 }
