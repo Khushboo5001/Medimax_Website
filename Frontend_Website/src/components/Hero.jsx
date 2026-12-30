@@ -76,19 +76,38 @@ export default function Hero() {
       className="relative flex min-h-[525px] sm:min-h-[580px] items-center overflow-hidden bg-[#FFFDF9] py-16 sm:min-h-[600px] sm:py-1"
     >
       {/* Background carousel images */}
-      {HERO_SLIDES.map((slide, index) => (
+      {/* {HERO_SLIDES.map((slide, index) => (
         <img
           key={slide.image}
           src={slide.image}
           alt={slide.alt}
           className={`pointer-events-none absolute inset-0 h-full w-full object-cover object-[87%_center] sm:object-right  duration-1000 ${index === activeSlide ? "opacity-100" : "opacity-0"}`}
         />
+      ))} */}
+
+      {/* Background carousel images */}
+      {HERO_SLIDES.map((slide, index) => (
+        <img
+          key={slide.image}
+          src={slide.image}
+          alt={slide.alt}
+          loading={index === 0 ? "eager" : "lazy"}
+          fetchPriority={index === 0 ? "high" : "auto"}
+          decoding="async"
+          className={`pointer-events-none absolute inset-0 h-full w-full
+      object-cover
+      object-[86%_center]
+      sm:object-right
+      [image-rendering:auto]
+      duration-1000
+      ${index === activeSlide ? "opacity-100" : "opacity-0"}`}
+        />
       ))}
 
       {/* Background gradient overlay */}
       {/* <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#FFFDF9]/95 via-[#FFFDF9]/85 to-[#FFFDF9]/40 lg:via-[#FFFDF9]/75 lg:to-transparent" /> */}
 
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#FFFDF9]/45 via-[#FFFDF9]/30 to-transparent" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#FFFDF9]/65 via-[#FFFDF9]/30 to-transparent" />
 
       {/* Left-side content */}
       <div className="relative z-10 mx-auto w-full max-w-6xl px-5  sm:-translate-y-10 mb-5">
